@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import LogoCloud from './components/LogoCloud';
+import SmartCollarVideoSimulator from './components/SmartCollarVideoSimulator';
 import Capabilities from './components/Capabilities';
 import DashboardDemo from './components/DashboardDemo';
 import AnalyticsPromo from './components/AnalyticsPromo';
@@ -130,6 +131,9 @@ export default function App() {
 
             {/* 8 Systems grids */}
             <Capabilities />
+
+            {/* Interactive Animated Computer Vision Cow & Collar Video Simulator */}
+            <SmartCollarVideoSimulator />
 
             {/* Interactive Embedded Live Dashboard replica */}
             <section className="bg-zinc-950 border-t border-zinc-900/40 relative">

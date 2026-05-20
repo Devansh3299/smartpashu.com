@@ -1,6 +1,7 @@
 import React from 'react';
-import { Menu, X, Radio, Activity } from 'lucide-react';
+import { Menu, X, Radio } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import SmartPashuLogo from './SmartPashuLogo';
 
 interface NavbarProps {
   activeTab: string;
@@ -49,23 +50,13 @@ export default function Navbar({
         
         {/* Logo and Brand */}
         <div 
-          className="flex cursor-pointer items-center space-x-2.5"
+          className="flex cursor-pointer items-center"
           onClick={() => {
             onToggleDashboardStandalone(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-            <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-zinc-950 text-emerald-400">
-              <Activity className="h-5 w-5 animate-pulse" />
-            </div>
-          </div>
-          <div>
-            <span className="text-lg font-bold tracking-tight text-white">Smart<span className="text-emerald-400">Pashu</span></span>
-            <span className="hidden sm:inline-block ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 border border-emerald-500/20">
-              AI Powered
-            </span>
-          </div>
+          <SmartPashuLogo />
         </div>
 
         {/* Desktop Navigation */}

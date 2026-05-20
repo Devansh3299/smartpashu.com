@@ -1,18 +1,35 @@
 import React, { useState } from 'react';
-import { Send, Activity, ChevronRight } from 'lucide-react';
+import { Send, ChevronRight } from 'lucide-react';
+import SmartPashuLogo from './SmartPashuLogo';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes('@')) return;
-    setSubscribed(true);
-    setTimeout(() => {
-      setSubscribed(false);
-      setEmail('');
-    }, 4000);
+    
+    setIsSubmitting(true);
+    try {
+      await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      setSubscribed(true);
+      setTimeout(() => {
+        setSubscribed(false);
+        setEmail('');
+      }, 4000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -23,11 +40,8 @@ export default function Footer() {
           
           {/* Brand copy & slogan */}
           <div className="md:col-span-4 space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-                <Activity className="h-4.5 w-4.5" />
-              </div>
-              <span className="text-base font-extrabold text-white tracking-tight">SmartPashu</span>
+            <div className="flex items-center">
+              <SmartPashuLogo />
             </div>
             
             <p className="text-xs leading-relaxed text-zinc-400 max-w-sm">
