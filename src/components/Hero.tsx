@@ -142,26 +142,66 @@ export default function Hero({ onStartMonitoring, onWatchDemo }: HeroProps) {
               <div className="relative mt-4 flex h-52 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-900 p-2">
                 
                 {/* Simulated Cow SVG illustration */}
-                <svg viewBox="0 0 120 120" className="h-44 w-44 text-zinc-700/70" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg viewBox="0 0 120 120" className="h-44 w-44 text-zinc-500" fill="none" stroke="currentColor" strokeWidth="1.5">
                   {/* Subtle technical overlay background grids */}
                   <circle cx="60" cy="60" r="50" strokeDasharray="3 3" className="stroke-zinc-800" />
                   <circle cx="60" cy="60" r="30" strokeDasharray="5 5" className="stroke-zinc-800/80" />
                   <line x1="60" y1="5" x2="60" y2="115" className="stroke-zinc-900" />
                   <line x1="5" y1="60" x2="115" y2="60" className="stroke-zinc-900" />
 
-                  {/* Cow head profile representation */}
-                  <path d="M42 40 C42 45, 45 48, 52 50 C54 51, 66 51, 68 50 C75 48, 78 45, 78 40 L76 35 C74 34, 46 34, 44 35 Z" fill="none" className="stroke-zinc-600" />
-                  <path d="M44 35 L42 22 C41 18, 45 16, 48 18 L52 23 M76 35 L78 22 C79 18, 75 16, 72 18 L68 23" /> {/* Ears */}
-                  <path d="M47 34 L30 31 C26 30, 24 35, 28 37 L43 40 M73 34 L90 31 C94 30, 96 35, 92 37 L77 40" strokeWidth="1" /> {/* Horns */}
+                  {/* Right facing profile cow ear representation */}
+                  <path 
+                    d="M50 14 C48 10 32 15 28 21 C23 27 21 34 26 39 C31 44 42 38 46 34 L50 25 Z" 
+                    className="stroke-zinc-700" 
+                  />
                   
-                  {/* Eyes and snout detail */}
-                  <ellipse cx="50" cy="42" rx="1.5" ry="1.5" className="fill-zinc-500 stroke-none" />
-                  <ellipse cx="70" cy="42" rx="1.5" ry="1.5" className="fill-zinc-500 stroke-none" />
-                  <path d="M50 48 Q60 52 70 48 Q60 53 50 48 Z" fill="none" className="stroke-zinc-500" />
-                  
+                  {/* Cow head profile facing right layout matching SmartPashuLogo exactly */}
+                  <path 
+                    d="M32 30 
+                       C26 33, 21 44, 25 50 
+                       C28 54, 30 52, 35 48
+                       C42 42, 45 42, 48 45
+                       C52 48, 54 62, 58 68
+                       C61 72, 65 74, 76 75
+                       C84 76, 92 68, 96 60
+                       C100 52, 98 48, 92 46
+                       C86 44, 82 45, 80 43
+                       C76 40, 72 26, 60 20
+                       C50 15, 38 24, 32 30 Z" 
+                    className="stroke-zinc-500" 
+                    strokeWidth="1.5"
+                  />
+
+                  {/* Curved Left Horn */}
+                  <path 
+                    d="M48 22 C48 12, 40 8, 43 2 C44 0, 52 1, 54 13 Z" 
+                    className="stroke-zinc-700"
+                  />
+                  {/* Curved Right Horn */}
+                  <path 
+                    d="M56 18 C58 9, 52 5, 57 0 C58 -1, 64 2, 63 11 C61 14, 58 16, 56 18 Z" 
+                    className="stroke-emerald-500/50"
+                  />
+
+                  {/* Snout Details and Muzzle profile */}
+                  <path 
+                    d="M86 47 C89 48, 93 49, 94 53 C95 56, 91 59, 87 58 C84 57, 83 55, 84 52" 
+                    className="stroke-zinc-650"
+                  />
+
+                  {/* Majestic Intelligent Radar Eye */}
+                  <circle cx="65" cy="38" r="3" className="fill-zinc-600 stroke-none" />
+                  <circle cx="66" cy="37" r="1.2" className="fill-white stroke-none" />
+
                   {/* SMART COLLAR: Glowing highlight across cow cervix / neck */}
-                  <path d="M43 42 C45 52, 75 52, 77 42" stroke="url(#collarGlow)" strokeWidth="3.5" strokeLinecap="round" className="drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-                  
+                  <path 
+                    d="M31 54 C30 57, 33 67, 37 75 C42 83, 48 90, 53 94" 
+                    stroke="url(#collarGlow)" 
+                    strokeWidth="3.5" 
+                    strokeLinecap="round" 
+                    className="drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" 
+                  />
+
                   {/* Gradients */}
                   <defs>
                     <linearGradient id="collarGlow" x1="0%" y1="0%" x2="100%" y2="0%">

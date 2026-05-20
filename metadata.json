@@ -1,5 +1,5 @@
 {
-  "name": "SmartPashu",
+  "name": "SmartPashu.com",
   "description": "AI-powered IoT livestock intelligence for modern dairy farms. Detect disease 72h before symptoms.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
