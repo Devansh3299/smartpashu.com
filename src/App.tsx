@@ -16,6 +16,19 @@ import { motion, AnimatePresence } from 'motion/react';
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
   const [isDashboardStandalone, setIsDashboardStandalone] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('theme', theme);
+    const root = window.document.documentElement;
+    if (theme === 'light') {
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+    }
+  }, [theme]);
 
   // Auto-scroll logic observer to highlight relevant Navbar items during desktop scroll
   useEffect(() => {
@@ -68,7 +81,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white font-sans selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-zinc-950 text-white font-sans selection:bg-emerald-500 selection:text-black transition-colors duration-300">
       
       {/* Universal navigation headers */}
       <Navbar 
@@ -77,6 +90,8 @@ export default function App() {
         onNavigate={handleScrollToSection}
         onToggleDashboardStandalone={setIsDashboardStandalone}
         isDashboardStandalone={isDashboardStandalone}
+        theme={theme}
+        onToggleTheme={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
       />
 
       <AnimatePresence mode="wait">

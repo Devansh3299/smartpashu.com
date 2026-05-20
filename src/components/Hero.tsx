@@ -141,7 +141,7 @@ export default function Hero({ onStartMonitoring, onWatchDemo }: HeroProps) {
               {/* Cow Graphic Asset Container (Elegant Dark Neon representation of Smart Collar) */}
               <div className="relative mt-4 flex h-52 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-900 p-2">
                 
-                {/* Simulated Cow SVG illustration */}
+                {/* Simulated Cow SVG illustration - Symmetrical Front Facing Vibe */}
                 <svg viewBox="0 0 120 120" className="h-44 w-44 text-zinc-500" fill="none" stroke="currentColor" strokeWidth="1.5">
                   {/* Subtle technical overlay background grids */}
                   <circle cx="60" cy="60" r="50" strokeDasharray="3 3" className="stroke-zinc-800" />
@@ -149,58 +149,46 @@ export default function Hero({ onStartMonitoring, onWatchDemo }: HeroProps) {
                   <line x1="60" y1="5" x2="60" y2="115" className="stroke-zinc-900" />
                   <line x1="5" y1="60" x2="115" y2="60" className="stroke-zinc-900" />
 
-                  {/* Right facing profile cow ear representation */}
+                  {/* Left Ear */}
+                  <path d="M42 32 C30 30, 24 40, 36 44 C40 44, 42 40, 42 32" className="stroke-zinc-700" fill="none" />
+                  {/* Right Ear */}
+                  <path d="M78 32 C90 30, 96 40, 84 44 C80 44, 78 40, 78 32" className="stroke-zinc-700" fill="none" />
+
+                  {/* Left Horn */}
+                  <path d="M46 26 C45 16, 38 12, 42 6 C44 4, 50 14, 48 24" className="stroke-zinc-750" fill="none" strokeWidth="1" />
+                  {/* Right Horn */}
+                  <path d="M74 26 C75 16, 82 12, 78 6 C76 4, 70 14, 72 24" className="stroke-emerald-500/50" fill="none" strokeWidth="1" />
+
+                  {/* Front-facing Cow Head outline */}
                   <path 
-                    d="M50 14 C48 10 32 15 28 21 C23 27 21 34 26 39 C31 44 42 38 46 34 L50 25 Z" 
-                    className="stroke-zinc-700" 
-                  />
-                  
-                  {/* Cow head profile facing right layout matching SmartPashuLogo exactly */}
-                  <path 
-                    d="M32 30 
-                       C26 33, 21 44, 25 50 
-                       C28 54, 30 52, 35 48
-                       C42 42, 45 42, 48 45
-                       C52 48, 54 62, 58 68
-                       C61 72, 65 74, 76 75
-                       C84 76, 92 68, 96 60
-                       C100 52, 98 48, 92 46
-                       C86 44, 82 45, 80 43
-                       C76 40, 72 26, 60 20
-                       C50 15, 38 24, 32 30 Z" 
+                    d="M44 26 L76 26 C82 26, 84 32, 82 44 C80 54, 76 64, 74 68 C72 72, 68 74, 60 74 C52 74, 48 72, 46 68 C44 64, 40 54, 38 44 C36 32, 38 26, 44 26 Z" 
                     className="stroke-zinc-500" 
                     strokeWidth="1.5"
+                    fill="none"
                   />
 
-                  {/* Curved Left Horn */}
-                  <path 
-                    d="M48 22 C48 12, 40 8, 43 2 C44 0, 52 1, 54 13 Z" 
-                    className="stroke-zinc-700"
-                  />
-                  {/* Curved Right Horn */}
-                  <path 
-                    d="M56 18 C58 9, 52 5, 57 0 C58 -1, 64 2, 63 11 C61 14, 58 16, 56 18 Z" 
-                    className="stroke-emerald-500/50"
-                  />
+                  {/* Symmetrical snort/snout detail */}
+                  <path d="M46 58 C52 64, 68 64, 74 58" className="stroke-zinc-650" fill="none" />
+                  <ellipse cx="53" cy="66" rx="1.5" ry="1" className="fill-zinc-700 stroke-none" />
+                  <ellipse cx="67" cy="66" rx="1.5" ry="1" className="fill-zinc-700 stroke-none" />
 
-                  {/* Snout Details and Muzzle profile */}
-                  <path 
-                    d="M86 47 C89 48, 93 49, 94 53 C95 56, 91 59, 87 58 C84 57, 83 55, 84 52" 
-                    className="stroke-zinc-650"
-                  />
+                  {/* Symmetrical digital eyes */}
+                  <ellipse cx="49" cy="44" rx="2.5" ry="1.5" className="fill-zinc-600 stroke-none" />
+                  <ellipse cx="71" cy="44" rx="2.5" ry="1.5" className="fill-zinc-600 stroke-none" />
+                  <circle cx="49.5" cy="43.5" r="0.8" className="fill-white stroke-none" />
+                  <circle cx="71.5" cy="43.5" r="0.8" className="fill-white stroke-none" />
 
-                  {/* Majestic Intelligent Radar Eye */}
-                  <circle cx="65" cy="38" r="3" className="fill-zinc-600 stroke-none" />
-                  <circle cx="66" cy="37" r="1.2" className="fill-white stroke-none" />
-
-                  {/* SMART COLLAR: Glowing highlight across cow cervix / neck */}
+                  {/* SMART COLLAR: Symmetrical Glowing highlight across front-facing neck */}
                   <path 
-                    d="M31 54 C30 57, 33 67, 37 75 C42 83, 48 90, 53 94" 
+                    d="M42 54 C46 64, 74 64, 78 54" 
                     stroke="url(#collarGlow)" 
                     strokeWidth="3.5" 
                     strokeLinecap="round" 
                     className="drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" 
                   />
+
+                  {/* Signal medallion collar pod in center of collar */}
+                  <circle cx="60" cy="61" r="3.5" className="fill-cyan-400 stroke-zinc-950" strokeWidth="1" />
 
                   {/* Gradients */}
                   <defs>

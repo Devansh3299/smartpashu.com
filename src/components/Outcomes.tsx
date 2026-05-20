@@ -32,7 +32,9 @@ export default function Outcomes() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-55px' }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-zinc-900/10 p-5 hover:border-zinc-800 hover:bg-zinc-900/20 transition-all text-center lg:text-left"
+                whileHover={{ scale: 1.04, y: -4, boxShadow: "0 20px 30px -15px rgba(16, 185, 129, 0.12)" }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-zinc-900/10 p-5 hover:border-emerald-500/30 hover:bg-zinc-900/30 transition-all text-center lg:text-left cursor-pointer"
               >
                 <div>
                   <span className="text-3xl font-black tracking-tight text-white group-hover:text-emerald-400 transition-colors">

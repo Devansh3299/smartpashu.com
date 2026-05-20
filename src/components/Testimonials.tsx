@@ -33,7 +33,9 @@ export default function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-2xl border border-zinc-900 bg-zinc-900/10 p-6 hover:border-zinc-800 transition-all text-left relative"
+                whileHover={{ scale: 1.02, y: -4, boxShadow: "0 20px 30px -15px rgba(16, 185, 129, 0.1)" }}
+                whileTap={{ scale: 0.99 }}
+                className="flex flex-col justify-between rounded-2xl border border-zinc-900 bg-zinc-900/10 p-6 hover:border-emerald-500/30 hover:bg-zinc-900/25 transition-all text-left relative cursor-pointer"
               >
                 {/* Speech decorative element */}
                 <Quote className="absolute right-6 top-6 h-10 w-10 text-zinc-800/40 pointer-events-none" />

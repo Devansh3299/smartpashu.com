@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+:root {
+  --bg-primary: #09090b;
+  --bg-secondary: #0f1115;
+  --bg-tertiary: #1c1f26;
+  --text-primary: #ffffff;
+  --text-secondary: #e4e4e7;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+.light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-subtle: #94a3b8;
+  --border-color: rgba(15, 23, 42, 0.09);
+}
+
+@theme {
+  --color-zinc-950: var(--bg-primary);
+  --color-zinc-900: var(--bg-secondary);
+  --color-zinc-800: var(--bg-tertiary);
+  --color-zinc-850: var(--bg-tertiary);
+  
+  --color-white: var(--text-primary);
+  --color-zinc-100: var(--text-primary);
+  --color-zinc-205: var(--text-secondary);
+  --color-zinc-200: var(--text-secondary);
+  --color-zinc-300: var(--text-muted);
+  --color-zinc-400: var(--text-muted);
+  --color-zinc-500: var(--text-subtle);
+  --color-zinc-650: var(--text-subtle);
+  
+  --color-border: var(--border-color);
+}
+
+/* Custom global styles to handle transitions smoothly */
+* {
+  transition-property: background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}

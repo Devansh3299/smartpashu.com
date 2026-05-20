@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, X, Radio } from 'lucide-react';
+import { Menu, X, Radio, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import SmartPashuLogo from './SmartPashuLogo';
 
@@ -9,6 +9,8 @@ interface NavbarProps {
   onNavigate: (sectionId: string) => void;
   onToggleDashboardStandalone: (show: boolean) => void;
   isDashboardStandalone: boolean;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
 export default function Navbar({
@@ -17,6 +19,8 @@ export default function Navbar({
   onNavigate,
   onToggleDashboardStandalone,
   isDashboardStandalone,
+  theme,
+  onToggleTheme,
 }: NavbarProps) {
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -78,6 +82,18 @@ export default function Navbar({
 
         {/* Right Action buttons */}
         <div className="hidden md:flex items-center space-x-4">
+          <button
+            onClick={onToggleTheme}
+            className="p-1.5 rounded-full border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 text-zinc-400 hover:text-white transition-all cursor-pointer flex items-center justify-center"
+            title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-emerald-500" />
+            )}
+          </button>
+
           <div className="flex items-center space-x-2 rounded-full bg-zinc-900 border border-zinc-800 px-3.5 py-1 text-xs text-emerald-500">
             <Radio className="h-3.5 w-3.5 animate-pulse" />
             <span className="font-semibold select-none">12,847 cows live</span>
@@ -96,7 +112,19 @@ export default function Navbar({
         </div>
 
         {/* Mobile menu and live badge */}
-        <div className="flex items-center space-x-3 md:hidden">
+        <div className="flex items-center space-x-2.5 md:hidden">
+          <button
+            onClick={onToggleTheme}
+            className="p-1.5 rounded-full border border-[var(--border-color)] bg-zinc-900/50 text-zinc-400 hover:text-white transition-all flex items-center justify-center cursor-pointer"
+            title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-emerald-400" />
+            )}
+          </button>
+
           <div className="flex items-center space-x-1 rounded-full bg-zinc-900 border border-zinc-800 px-2.5 py-0.5 text-[11px] text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
             <span className="font-medium">12k live</span>

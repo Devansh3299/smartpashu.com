@@ -11,9 +11,9 @@ export default function PricingCalculator({ onPlanSelected }: PricingCalculatorP
   const [herdSize, setHerdSize] = useState<number>(35);
 
   // ROI Math
-  // 1. Monthly subscription cost formula based on selected herd tier
-  const monthlyCostPerCow = herdSize <= 10 ? 299 : 199;
-  const totalMonthlyCost = herdSize * monthlyCostPerCow;
+  // 1. System/device cost per cow with smart collar included (Starter = ₹3,000, Pro = ₹2,500)
+  const systemCostPerCow = herdSize <= 10 ? 3000 : 2500;
+  const totalSystemCost = herdSize * systemCostPerCow;
 
   // 2. Annual milk productivity gain estimates:
   // Avg cow in India produces ~15 liters of milk/day. Boost of 18% = ~2.7 L more daily.
@@ -27,8 +27,8 @@ export default function PricingCalculator({ onPlanSelected }: PricingCalculatorP
   const annualVetSavings = herdSize * 14000;
 
   // 4. Total Annual Net Benefit
-  const annualNetSavings = annualMilkRevenueBoost + annualVetSavings - (totalMonthlyCost * 12);
-  const paybackPeriodMonths = Math.min(4, Number(((totalMonthlyCost * 4) / (annualNetSavings / 12)).toFixed(1)));
+  const annualNetSavings = annualMilkRevenueBoost + annualVetSavings - totalSystemCost;
+  const paybackPeriodMonths = Math.min(4, Number(((totalSystemCost) / (annualNetSavings / 12)).toFixed(1)));
 
   return (
     <section id="pricing" className="bg-zinc-950 py-20 lg:py-28 text-white relative select-none border-y border-zinc-900">
@@ -52,18 +52,24 @@ export default function PricingCalculator({ onPlanSelected }: PricingCalculatorP
         {/* Pricing Layout Container */}
         <div className="mx-auto mt-16 max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {PRICING_PLANS.map((plan) => (
-              <div
+            {PRICING_PLANS.map((plan, idx) => (
+              <motion.div
                 key={plan.name}
-                className={`flex flex-col justify-between rounded-2xl border bg-zinc-900/10 p-6 relative transition-all ${
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                whileHover={{ y: -6, scale: 1.02, boxShadow: "0 25px 50px -12px rgba(16, 185, 129, 0.12)" }}
+                whileTap={{ scale: 0.98 }}
+                className={`flex flex-col justify-between rounded-2xl border bg-zinc-900/10 p-6 relative transition-colors ${
                   plan.popular 
                     ? 'border-emerald-500 bg-zinc-900/35 shadow-[0_0_20px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/60' 
-                    : 'border-zinc-900 hover:border-zinc-805 bg-zinc-900/15'
+                    : 'border-zinc-900 hover:border-zinc-800 bg-zinc-900/15'
                 }`}
               >
                 {plan.popular && (
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-emerald-500 px-3 py-1 text-[10px] font-black uppercase text-black">
-                    Most Popular
+                     Most Popular
                   </span>
                 )}
 
@@ -105,7 +111,7 @@ export default function PricingCalculator({ onPlanSelected }: PricingCalculatorP
                 >
                   Get started
                 </button>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -122,31 +128,31 @@ export default function PricingCalculator({ onPlanSelected }: PricingCalculatorP
             {/* Slider Input Block */}
             <div className="md:col-span-6 space-y-4">
               <label className="block text-sm font-extrabold text-zinc-300">
-                Your Current Herd Size: <span className="text-emerald-400 font-black text-lg pl-1">{herdSize}</span> cows
+                Your Current Herd Size: <span className="text-emerald-400 font-black text-lg pl-1">{herdSize}</span> {herdSize === 1 ? 'cow' : 'cows'}
               </label>
               
               <input 
                 type="range" 
-                min="5" 
-                max="250" 
+                min="1" 
+                max="150" 
                 value={herdSize} 
                 onChange={(e) => setHerdSize(Number(e.target.value))}
                 className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500 focus:outline-none"
               />
 
               <div className="flex justify-between text-[11px] font-mono text-zinc-500">
-                <span>5 Cows (Starter)</span>
-                <span>250 Cows (Enterprise scale)</span>
+                <span>1 Cow (Starter)</span>
+                <span>150 Cows (Scale scale)</span>
               </div>
 
               <div className="pt-4 border-t border-zinc-900 space-y-2">
-                <div className="flex justify-between text-xs text-zinc-450 font-medium">
-                  <span>Simulated Tariff rate:</span>
-                  <span className="font-mono text-zinc-305 font-bold">₹{monthlyCostPerCow} / cow / month</span>
+                <div className="flex justify-between text-xs text-zinc-400 font-medium">
+                  <span>Smart Collar Price:</span>
+                  <span className="font-mono text-emerald-400 font-extrabold">₹{systemCostPerCow} / cow (with collar)</span>
                 </div>
-                <div className="flex justify-between text-xs text-zinc-450 font-medium">
-                  <span>Estimated Subscription:</span>
-                  <span className="font-mono text-white font-extrabold">₹{totalMonthlyCost.toLocaleString('en-IN')} / month</span>
+                <div className="flex justify-between text-xs text-zinc-400 font-medium">
+                  <span>Total Investment:</span>
+                  <span className="font-mono text-white font-black">₹{totalSystemCost.toLocaleString('en-IN')}</span>
                 </div>
               </div>
             </div>
@@ -163,7 +169,7 @@ export default function PricingCalculator({ onPlanSelected }: PricingCalculatorP
                   ₹{annualNetSavings.toLocaleString('en-IN')}
                 </span>
                 <span className="text-xs text-zinc-500 font-medium block mt-0.5">
-                  After subscription cost deductions
+                  After device & system cost deductions
                 </span>
               </div>
 

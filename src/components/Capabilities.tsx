@@ -43,7 +43,9 @@ export default function Capabilities() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-zinc-900/10 p-5 hover:border-zinc-800 hover:bg-zinc-900/30 transition-all duration-300"
+                whileHover={{ scale: 1.03, y: -4, boxShadow: "0 20px 35px -15px rgba(16, 185, 129, 0.12)" }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-zinc-900/10 p-5 hover:border-zinc-800 hover:bg-zinc-900/30 transition-shadow duration-350 cursor-pointer"
               >
                 {/* Background ambient light */}
                 <div className="absolute -right-3 -top-3 h-16 w-16 rounded-full bg-emerald-500/5 blur-xl group-hover:bg-emerald-500/10 transition-colors" />

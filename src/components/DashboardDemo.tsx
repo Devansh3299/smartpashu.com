@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { SAMPLE_HERD, INITIAL_ALERTS } from '../data';
 import { Cow, CowAlert } from '../types';
+import { motion } from 'motion/react';
 
 interface DashboardDemoProps {
   standalone?: boolean;
@@ -241,16 +242,21 @@ export default function DashboardDemo({ standalone = false }: DashboardDemoProps
                       <p className="mt-2 text-xs font-semibold text-zinc-500">No matching cow profiles found</p>
                     </div>
                   ) : (
-                    filteredCows.map((cow) => {
+                    filteredCows.map((cow, cIdx) => {
                       const isSelected = cow.id === selectedCowId;
                       return (
-                        <div
+                        <motion.div
                           key={cow.id}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.3, delay: Math.min(5, cIdx) * 0.04 }}
+                          whileHover={{ x: 3, backgroundColor: "rgba(24, 24, 27, 0.45)" }}
+                          whileTap={{ scale: 0.99 }}
                           onClick={() => setSelectedCowId(cow.id)}
                           className={`p-3.5 flex items-center justify-between cursor-pointer transition-all ${
                             isSelected 
                               ? 'bg-zinc-900/60 border-l-2 border-emerald-500' 
-                              : 'hover:bg-zinc-900/30'
+                              : ''
                           }`}
                         >
                           <div className="flex items-center space-x-3">
@@ -282,7 +288,7 @@ export default function DashboardDemo({ standalone = false }: DashboardDemoProps
                           <span className="text-[10px] font-semibold text-zinc-500">
                             {cow.yieldRate} L/d
                           </span>
-                        </div>
+                        </motion.div>
                       );
                     })
                   )}
