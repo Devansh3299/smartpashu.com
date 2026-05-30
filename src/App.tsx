@@ -12,6 +12,7 @@ import PricingCalculator from './components/PricingCalculator';
 import DemoForm from './components/DemoForm';
 import Footer from './components/Footer';
 import { motion, AnimatePresence } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
@@ -187,6 +188,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      <Analytics />
     </div>
   );
 }
